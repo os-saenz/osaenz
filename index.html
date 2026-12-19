@@ -6,7 +6,11 @@
 <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1522" media="(prefers-color-scheme: dark)">
 <title>Oscar Saenz</title>
-<link id="favicon" rel="icon" href="data:,">
+<link rel="icon" type="image/png" href="favicon-animated.png">
+<link rel="icon" type="image/x-icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
 <meta name="description" content="Oscar Saenz, VDI and cloud infrastructure engineer. Azure Virtual Desktop, Omnissa Horizon, FSLogix, Packer, Terraform and PowerShell automation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -722,30 +726,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     });
   });
   draw("c");
-
-  // Animated favicon: a spinning ring around an "OS" monogram, drawn on a canvas
-  // and swapped into the tab icon about 8 times a second. Browsers show it in the tab.
-  (function () {
-    var link = document.getElementById("favicon");
-    var cv = document.createElement("canvas");
-    cv.width = cv.height = 64;
-    var cx = cv.getContext("2d");
-    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function draw(t) {
-      cx.clearRect(0, 0, 64, 64);
-      cx.fillStyle = "#1d5fc4";
-      cx.beginPath(); cx.arc(32, 32, 30, 0, Math.PI * 2); cx.fill();
-      cx.lineWidth = 5; cx.lineCap = "round"; cx.strokeStyle = "#ee8f76";
-      var start = t / 500;
-      cx.beginPath(); cx.arc(32, 32, 25, start, start + Math.PI * 1.2); cx.stroke();
-      cx.fillStyle = "#ffffff";
-      cx.font = "bold 24px Arial, sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle";
-      cx.fillText("OS", 32, 34);
-      link.href = cv.toDataURL("image/png");
-    }
-    draw(0);
-    if (!still) setInterval(function () { if (!document.hidden) draw(performance.now()); }, 120);
-  })();
 
   // Mobile menu
   var menuBtn = document.getElementById("menuBtn");
