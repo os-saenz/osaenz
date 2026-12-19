@@ -172,6 +172,25 @@ section.block { padding: 64px 0; border-top: 1px solid var(--line); }
 .certs b { display: block; font-weight: 600; }
 .certs small { color: var(--muted); font: 500 .8rem var(--mono); }
 
+/* Network word cloud */
+.sphere {
+  position: relative; width: min(100%, 440px); aspect-ratio: 1; margin: 0 auto;
+  cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.sphere:active { cursor: grabbing; }
+.sphere img {
+  position: absolute; left: 50%; top: 50%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  border-radius: 50%; object-fit: cover; object-position: 50% 18%; z-index: 100; pointer-events: none;
+  border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line), 0 16px 32px -16px rgba(14,31,51,.5);
+}
+.sphere svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 0; pointer-events: none; }
+.sphere line { stroke: var(--accent); stroke-width: 1; }
+.cloud { list-style: none; margin: 0; padding: 0; }
+.cloud li { position: absolute; left: 50%; top: 50%; white-space: nowrap; font: 500 .8rem/1 var(--display); color: var(--muted); text-shadow: 0 0 4px var(--bg), 0 0 4px var(--bg); }
+.cloud li.t1 { color: var(--ink); }
+.cloud li.t2 { color: var(--accent); }
+.cloud li.t3 { color: var(--signal); }
+
 /* Contact */
 .contact { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; background: #0e1f33; color: #f3f5f8; border-radius: 20px; padding: 40px; }
 .contact h2 { font: 700 clamp(1.7rem, 3.5vw, 2.3rem)/1.1 var(--display); margin: 0 0 10px; letter-spacing: -0.02em; }
@@ -253,6 +272,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
       <a href="#experience">Experience</a>
       <a href="#credentials">Credentials</a>
       <a href="#interests">Interests</a>
+      <a href="#network">Network</a>
       <a href="#contact" class="keep">Contact</a>
       <a href="https://linkedin.com/in/oscarfsaenz" target="_blank" rel="noopener" class="keep nav-cta">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2" fill="#0A66C2"/><text x="12" y="15" font-size="8" font-weight="bold" fill="white" text-anchor="middle" font-family="Arial">in</text></svg>
@@ -500,6 +520,20 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     </div>
   </section>
 
+  <section class="block" id="network">
+    <div class="wrap">
+      <div class="head">
+        <h2>Network</h2>
+        <p>The companies where I am connected with people on LinkedIn. Drag the sphere to spin it. Bigger company names mean more connections there.</p>
+      </div>
+      <div class="sphere" id="sphere">
+        <svg id="links" aria-hidden="true"></svg>
+        <img src="oscar.jpg" alt="" loading="lazy" draggable="false">
+        <ul class="cloud" id="cloud" aria-label="Network word cloud"></ul>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="contact">
     <div class="wrap">
       <div class="contact">
@@ -535,6 +569,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   // clicks a button, which defeats the scrapers that harvest emails from HTML.
   var EMAIL_B64 = "b3NjYXJzYWVuemFAb3V0bG9vay5jb20=";
   function email() { return atob(EMAIL_B64); }
+  var NETWORK_B64 = "eyJjIjpbWyJXYXlzdGFyIiw0NV0sWyJDb3ggQXV0b21vdGl2ZSIsMTZdLFsiQ294IEVudGVycHJpc2VzIiw2XSxbIk5hdmljdXJlIiw0XSxbIlRpZXI0IEdyb3VwIiwyXSxbIk9tbmlzc2EiLDJdLFsiTmFibGEiLDJdLFsiS2lwdSBIZWFsdGgiLDJdLFsiVml2bGlvIEhlYWx0aCIsMl0sWyJTYWdlIiwyXSxbIklub3ZhbG9uIiwyXSxbIlUuUy4gQmFuayIsMl0sWyJCbG9vbWVyYW5nIiwyXSxbIkogUkFNIElUIENvbnN1bHRpbmciLDFdLFsiSEFSTUFOIEluZGlhIiwxXSxbIkxha2VzaWRlIFNvZnR3YXJlIiwxXSxbIkNpdHJpeCIsMV0sWyJLZXN0cmEgSG9sZGluZ3MiLDFdLFsiTmVyZGlvIiwxXSxbIlRoZSBBRVMgQ29ycG9yYXRpb24iLDFdLFsiUnVuIFNsaWNrIiwxXSxbIkdhaW53ZWxsIFRlY2hub2xvZ2llcyIsMV0sWyJGcmVkZGllIE1hYyIsMV0sWyJSUyBBbWVyaWNhcyIsMV0sWyJOb3J0aGVhc3QgR2VvcmdpYSBIZWFsdGggU3lzdGVtIiwxXSxbIk1haWxwcm90ZWN0b3IiLDFdLFsiU3BlY3RydW0iLDFdLFsiS2lya2xhbmQgJiBFbGxpcyIsMV0sWyJDbGluaWN1cy5haSIsMV0sWyJJRkYgSW5jLiAtIEludGVybmF0aW9uYWwgRnJlaWdodCBGb3J3YXJkZXJzIiwxXSxbIkN5dmwiLDFdLFsiRWxsaXBzeXMiLDFdLFsiVHJ1aXN0IiwxXSxbIlRpZXI0IEdyb3VwIChSb2JpbnNvbiBLZXkpIiwxXSxbIkFtZXJpY2FuIEhlYXJ0IEFzc29jaWF0aW9uIiwxXSxbIkx1Y2lkIFNvZnR3YXJlIiwxXSxbIk5hdmlnYSBSZWNydWl0aW5nICYgRXhlY3V0aXZlIFNlYXJjaCIsMV0sWyJXTUUiLDFdLFsiTmV4dGhpbmsiLDFdLFsiU2l0ZWNvcmUiLDFdLFsiU2FsZXMgVGFsZW50IEdyb3VwIiwxXSxbIktlbGxlciBXaWxsaWFtcyBSZWFsdHksIEluYy4iLDFdLFsiRXhwZWwiLDFdLFsiM0Nsb3VkIiwxXSxbIkV0b3dudGVjIEdhbWluZyIsMV0sWyJUaGUgVW5pdmVyc2l0eSBvZiBHZW9yZ2lhIiwxXSxbIkxhdGVyIiwxXSxbIkNvcnBheSIsMV0sWyJTdGV3YXJ0IFRpdGxlIiwxXSxbIk9yYWNsZSIsMV0sWyJQYWxvIEFsdG8gTmV0d29ya3MiLDFdLFsiU2lnbWEgQXV0b21hdGUiLDFdLFsiUHJpbWVyaWNhIiwxXSxbIlJ4VmFudGFnZSIsMV0sWyJOb3J0aHNpZGUgSG9zcGl0YWwiLDFdLFsiQWNjZXNzIERldmVsb3BtZW50IiwxXSxbIlNjaWVudGlmaWMgR2FtZXMiLDFdLFsiTm92YWNvYXN0IiwxXSxbIkFwVGFzayIsMV0sWyJCcm9hZEF4aXMiLDFdLFsiQ2l0eSBvZiBMb25nd29vZCIsMV0sWyJLcmlzdHUgSmF5YW50aSBVbml2ZXJzaXR5IiwxXSxbIldPUktTRU5UIiwxXSxbImVEcmlzaHlhYSBTQVAgQWNhZGVteSA6IEJhbmdhbG9yZSAmIENvaW1iYXRvcmUiLDFdLFsiUHJvY29yZSBUZWNobm9sb2dpZXMiLDFdLFsiUmFtcmFqIENoYXJpdGFibGUgU2V2YSBUcnVzdCIsMV0sWyJUaGUgSnVkZ2UgR3JvdXAiLDFdLFsiRW50ZWxsaWdlbmNlIiwxXSxbIlZpcnR1YWxEYXRhIENvbnN1bHRpbmcgSW5jLiIsMV0sWyJPbmVNYWduaWZ5IiwxXSxbIkluZnJhZ2lzdGljcyIsMV0sWyJNaWNyb2xhbmQgTGltaXRlZCIsMV0sWyJRU1JTb2Z0IiwxXSxbIlNraWxsIEJ1ZGR5IEluYy4iLDFdLFsiU3RhdGUgRmFybSIsMV0sWyJSZXZTcHJpbmciLDFdLFsiSWRlYWwgSW1hZ2UiLDFdLFsiSW5ib3ggSGVhbHRoIiwxXSxbIlJ1bmVjYXN0IFNvbHV0aW9ucyIsMV0sWyJPa3RhLCBJbmMuIiwxXSxbIlBlbm5hbnQiLDFdLFsiVFogSW5zdXJhbmNlIFNvbHV0aW9ucyIsMV0sWyJSZWdlbmVyb24iLDFdLFsiVEVDSFZJTkUiLDFdLFsiQ29uc3RydWN0b3IiLDFdLFsiUmF2YWwgV2VzdCIsMV0sWyJNYWxsb3cgVGVjaG5vbG9naWVzIFByaXZhdGUgTGltaXRlZCIsMV0sWyJLZWxseSBEaWdpdGFsIEluZnJhc3RydWN0dXJlIiwxXSxbIktvbW9kbyBIZWFsdGgiLDFdLFsiRGVLYWxiIFB1YmxpYyBIZWFsdGggKEdBKSIsMV0sWyJGb3JzeXRoIENvdW50eSBHb3Zlcm5tZW50IiwxXSxbIk1vcmFlIiwxXSxbIldlbGxzdGFyIEhlYWx0aCBTeXN0ZW0iLDFdLFsiTWVkaVN0cmVhbXMsIExMQyIsMV0sWyJBbWVyaXMgQmFuayIsMV0sWyJTaW1laW8iLDFdLFsiU291dGhlcm4gQ29tcGFueSIsMV0sWyJLZXkgU29sdXRpb25zLCBJbmMuIChrZXl1c2EuY29tKSIsMV0sWyJCaW5CdWRkaWVzIiwxXSxbIk9STEVBTlMgQ09NTVVOSVRZIFNDSE9PTFMiLDFdLFsiUyAmIFYgVGVrc3lzdGVtcyBMTEMiLDFdLFsiRkFTVFJBIENPUlBPUkFUSU9OIiwxXSxbIkVWRVJTQU5BIiwxXSxbIkNsYW5kaWNhIEluYy4iLDFdLFsiSU1SIFNvZnQgTExDIiwxXSxbIk1vbmdvREIiLDFdLFsiUXVhbGlmaWVkIFJlY3J1aXRlciwgTExDIiwxXSxbIlBSQUEiLDFdLFsidDMgU3RyYXRlZ2ljIFBhcnRuZXJzIiwxXSxbIlZhY28iLDFdLFsiVEFGRiBJbmMiLDFdLFsiU3lzaW50ZWxsaSBJbmMsIiwxXSxbIlRhbGVudCBHcm91cCIsMV0sWyJBbXVsZXQgSG90a2V5IiwxXSxbIkdhaW5lc3ZpbGxlIEV5ZSBBc3NvYyIsMV0sWyJHbG9iYWwgUGF5bWVudHMgSW5jLiIsMV0sWyJQYXJzb25zIENvcnBvcmF0aW9uIiwxXSxbIkNvdGl2aXRpIiwxXSxbIkhIQWVYY2hhbmdlIiwxXSxbIkFhcm9ucyBDb3Jwb3JhdGUiLDFdLFsiWEZFUkFMTCIsMV0sWyJBTVMiLDFdLFsiU0FHRSBJVCIsMV0sWyJHU0ksIEluYy4iLDFdLFsiQ29uZmlkZW50IiwxXSxbIkx1bmEg4oCTIEludGVncmF0aXZlIENhcmUgZm9yIFN1YnN0YW5jZSBVc2UgYW5kIE1lbnRhbCBIZWFsdGgiLDFdLFsiU3QuIEpvc2VwaCdzL0NhbmRsZXIiLDFdLFsiSG9mZm1hbiBNZWNoYW5pY2FsIFNvbHV0aW9ucywgSW5jLiIsMV0sWyJDb21tZmluaXR5IFRlY2hub2xvZ2llcyIsMV0sWyJDcnlzdGFsIENsZWFyIEdsb2JhbCBUZWNobm9sb2dpZXMgTExDIiwxXSxbIkRhdGF2YW50IiwxXSxbIk1lZGVmeSBIZWFsdGgiLDFdLFsiRHJvcHpvbmUgQUkiLDFdLFsiQ1NHIiwxXSxbIkJNQyBTb2Z0d2FyZSIsMV0sWyJDb21wYXNzIiwxXSxbIldvcmxkd2lkZSBUZWNoU2VydmljZXMiLDFdLFsiTWNDb3JtYWNrIFNjaHJlaWJlciBMZWdhbCBTZWFyY2giLDFdLFsiVGhlIEhvbWUgRGVwb3QiLDFdLFsiUHJvdmlkaSIsMV0sWyJTd2ltbGFuZSIsMV0sWyJOQUVTIENvcnBvcmF0aW9uIiwxXSxbIk5ldyBSZWxpYyIsMV0sWyJOU0MiLDFdLFsiQ2FyZXN0cmVhbSBEZW50YWwiLDFdLFsiUmV2R2VuaXVzIiwxXSxbIkZpblF1ZXJ5IiwxXSxbIlNhYVNPcHRpY3MiLDFdLFsiUHJpc21hIFByb3AgVGVjaCIsMV0sWyJUaG9tYXMgRXllIEdyb3VwIiwxXSxbIjEyMUcsIExMQyIsMV0sWyJTZXJ2aWNlVGl0YW4iLDFdLFsiVHJhbnNVbmlvbiIsMV0sWyJSZW5lZSBTcGVha3MiLDFdLFsiR29UbyBGb29kcyIsMV0sWyJBRSBJbmR1c3RyaWFsIFBhcnRuZXJzLCBMUCIsMV0sWyJDbGVhckdhZ2UgTExDIiwxXSxbIkY1IiwxXSxbIldvdW5kWm9vbSIsMV0sWyJQUEwgQ29ycG9yYXRpb24iLDFdLFsiVGhyZWUgUGlsbGFycyBJbnNwZWN0aW9uIiwxXSxbIk1heGlvIiwxXSxbIlRlY2h2ZXJzZUFJIGJ5IFRlY2hjb250ZW50IiwxXSxbIktldHRsZSBDdWlzaW5lIiwxXSxbIkF2YWlsaXR5IiwxXSxbIkNhcmRpbmFsIERpZ2l0YWwgTWFya2V0aW5nIiwxXSxbIkNyaWJsIiwxXSxbInhDdXJlcyBJbmMuIiwxXSxbIkFtZXJpY29sZCBMb2dpc3RpY3MsIExMQy4iLDFdLFsiVG9ueSBCYXJvbmkgVGVhbSBLZWxsZXIgV2lsbGlhbXMiLDFdLFsiQmFuayBvZiBBbWVyaWNhIiwxXSxbIlJlZCBIYXQiLDFdLFsiSGFycmlzb24uYWkiLDFdLFsiTmVhbCBDYWxkd2VsbCBWTyIsMV0sWyJNaWd1ZWwgQ29zc2lvIE1EIiwxXSxbIkFkdmFudGFnZSBCZWhhdmlvcmFsIEhlYWx0aCBTeXN0ZW1zIiwxXSxbIlFHZW5kYSIsMV0sWyJIYW5hQnl0ZSIsMV0sWyJKZWZmIERvbGFuIE1hcmtldGluZyIsMV0sWyJCcmlvIFJlYWwgRXN0YXRlLCBhIEJsYWNrc3RvbmUgUG9ydGZvbGlvIENvbXBhbnkiLDFdLFsiUG9zaXRpdmUgQmVoYXZpb3IgU3VwcG9ydHMgQ29ycC4iLDFdLFsiTWljaGFlbCBEYXZpZHNvbiBDb25zdWx0aW5nIiwxXSxbIkpUUyBIZWFsdGggUGFydG5lcnMiLDFdLFsiVXBsaWdodCIsMV0sWyJEaWdpdGFsIFNjaWVudGlzdHMiLDFdLFsiTG9jdW1UZW5lbnMuY29tIiwxXSxbIkludGVncmEgQ29ubmVjdCIsMV0sWyJUaGUgU2FsdmF0aW9uIEFybXkgS2VycnZpbGxlIEtyb2MgQ2VudGVyIiwxXSxbIkNhZGNvIiwxXSxbIkd3aW5uZXR0IENvdW50eSBQdWJsaWMgU2Nob29scyIsMV0sWyJUZWxlY29tIEFkdm9jYXRlcyBJbmMuIiwxXSxbIlBhbXBlcmVkIENoZWYiLDFdLFsiQ292aWRpZW4gKE1lZHRyb25pYyBNaW5pbWFsbHkgSW52YXNpdmUgVGhlcmFwaWVzIEdyb3VwKSIsMV0sWyJlY29BVE0gR2F6ZWxsZSIsMV0sWyJTdGFyaXRhcyIsMV0sWyJQYXltZW50dXMiLDFdLFsiU29mdFdyaXRlcnMiLDFdLFsiUmVkIEJ1bGwiLDFdLFsiQSBGYWlyIEZvciBBbGwsIEluYy4iLDFdLFsiQ1ZTIEhlYWx0aCIsMV0sWyJWZXJzYXRpbGUgQ3JlZGl0IiwxXSxbIklQUzogSW50ZWdyYXRlZCBQcmludCBTb2x1dGlvbnMiLDFdLFsiQnJpZ2h0cmVlIiwxXSxbIkdCRyBQbGMiLDFdLFsiS29ybiBGZXJyeSIsMV0sWyJSb2Jpbmhvb2QiLDFdLFsiSmFtZiIsMV0sWyJWZWVhbSBTb2Z0d2FyZSIsMV0sWyJHZW9yZ2lhIFJ1cmFsIFVyYmFuIFN1bW1pdCAoR1JVUykiLDFdLFsiQnJvYWRjb20iLDFdLFsiTGliZXJ0eSBNdXR1YWwgSW5zdXJhbmNlIiwxXSxbIkNhcmUgdG8gQ29udGludWUiLDFdLFsiUGFzc1Bhc3MiLDFdLFsiR29vZ2xlIiwxXSxbIkxpbmNvbG4gUHJvcGVydHkgQ29tcGFueSIsMV0sWyJUaGUgVXBwZXIgRGVjayBTa2F0ZSBTaG9wIiwxXSxbIkFmZm9yZGFibGUgUmVzdGF1cmFudCBTZXJ2aWNlcyIsMV0sWyJUYXlsb3IgJiBGcmFuY2lzIEdyb3VwIiwxXSxbIkFuc2NvICYgQXNzb2NpYXRlcywgTExDIiwxXSxbIktlbGxlciBXaWxsaWFtcyBSZWFsdHkgTGFuaWVyIFBhcnRuZXJzIiwxXSxbIlNuZWxsaW5nIiwxXSxbIkhhbGwgQ291bnR5IEdvdmVybm1lbnQiLDFdLFsiTWFsdmkgTWFyc2htYWxsb3cgQ29uZmVjdGlvbnMiLDFdLFsiVGhlIE5vdyBOaWNoZSB8IFphbmVvbG9neS5UViIsMV0sWyJDaXR5IG9mIEFscGhhcmV0dGEiLDFdLFsiVHJlZVN5c3RlbSIsMV0sWyJOYXRpb25hbCBXZWF0aGVyIFNlcnZpY2UiLDFdLFsiQ2hhbXBpb24gT2YgQ2hvaWNlcyIsMV0sWyJIYWxsLURhd3NvbiBDQVNBIHByb2dyYW0iLDFdLFsiVGhlIENvdHRhZ2UgU2Nob29sIiwxXSxbIlJUcG90cyIsMV0sWyJSTFogRW50ZXJwcmlzZXMiLDFdLFsiVGhlIEpvaG4gTWF4d2VsbCBDb21wYW55IiwxXSxbIkdXQyBXYXJyYW50eSIsMV0sWyJBZGFtIFRhbCwgYSBwcml2YXRlIGNvbXBhbnkiLDFdLFsiUGVyaW1ldGVyIERCVCIsMV0sWyJJbmRlcGVuZGVudCBNdXNpYyBQcm9mZXNzaW9uYWwiLDFdLFsiS2luZ2RvbSBBZHZpc29ycyIsMV0sWyJXQk0gVGVjaG5vbG9naWVzIiwxXSxbIkp1c0xpdiBMaWZlc3R5bGUgTExDIiwxXSxbIkZvcmRoYW0gVW5pdmVyc2l0eSIsMV0sWyJGaXZlc3RhcmJlYWNocmV0cmVhdC5jb20iLDFdLFsiS2FtcGdyb3VuZHMgb2YgQW1lcmljYSwgSW5jLiIsMV0sWyJFdmFucyBHZW5lcmFsIENvbnRyYWN0b3JzIiwxXSxbIkFyY2JvdW5kIiwxXSxbIkdlb3JnaWEgVGVjaCBFbnRlcnByaXNlIElubm92YXRpb24gSW5zdGl0dXRlIChFSTIpIiwxXSxbIkJyaWNrZXIgQnVpbGRzIiwxXSxbIkNvbGVtYW4sIENoYW1iZXJzLCBSb2dlcnMgJiBXaWxsaWFtcywgTExQIiwxXSxbIkZvcnN5dGggQ291bnR5IFNjaG9vbHMgKEdlb3JnaWEpIiwxXSxbIkZvdW50YWluIiwxXSxbIlBvcmNlbGFpbiBQYWxldHRlIiwxXSxbIkFydGVjaCBJbmZvcm1hdGlvbiBTeXN0ZW1zIiwxXSxbIkxvS2F0aW9uwq4gUmVhbCBFc3RhdGUiLDFdLFsiR2VvcmdpYSBEZXBhcnRtZW50IG9mIFRyYW5zcG9ydGF0aW9uIiwxXSxbIkZveCBDb3Jwb3JhdGlvbiIsMV0sWyJPZ2xldGhvcnBlIFBvd2VyIENvcnBvcmF0aW9uIiwxXSxbIk9uZSBWb2ljZSBNZWRpY2FsIEludGVycHJldGVycyIsMV0sWyJEQ1AgTGVuZGluZyIsMV0sWyJXYXR0cyBDaGlyb3ByYWN0aWMiLDFdLFsiTWFyaW5lIFNwZWNpYWx0aWVzIEksIExMQyIsMV0sWyJJQ09OTUFLRVIgSm9pbnQgVmVudHVyZSIsMV0sWyJMT0tEIEVOVEVSVEFJTk1FTlQiLDFdLFsiRW5zcGlyZWQgTGVhcm5pbmcgVHV0b3JpbmcgU2VydmljZSIsMV0sWyJGdWxsc3BhbiBIZWFsdGgiLDFdLFsiVGhlIEx5bmNoIEdyb3VwIiwxXV19";
 
   var root = document.documentElement;
   document.getElementById("year").textContent = new Date().getFullYear();
@@ -568,6 +603,102 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     try { navigator.clipboard.writeText(email()).then(function () { done(true); }, function () { done(false); }); }
     catch (e) { done(false); }
   });
+
+  // Network word cloud. Names are stored encoded so plain HTML scrapers do not pick them up.
+  var NET = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(NETWORK_B64), function (c) { return c.charCodeAt(0); })));
+  var cloud = document.getElementById("cloud");
+  // Stable pseudo-random order, so the same names are picked on every visit
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
+  var sphere = document.getElementById("sphere");
+  var LIMIT = 60; // more than this is unreadable on a small sphere
+  var links3d = document.getElementById("links");
+  var edges = [], points = [], yaw = 0, pitch = -0.25, drag = null, hover = false, visible = true;
+
+  function draw(kind) {
+    var words = NET[kind].map(function (w) { return kind === "c" ? { t: w[0], n: w[1] } : { t: w, n: 1 }; });
+    words.sort(function (a, b) { return b.n - a.n || hash(a.t) - hash(b.t); });
+    words = words.slice(0, LIMIT);
+    var max = words[0].n;
+    // Space the larger names evenly around the sphere so they do not bunch together
+    var big = words.filter(function (w) { return w.n > 1; });
+    var total = words.length;
+    words = words.slice(big.length).sort(function (a, b) { return hash(a.t) - hash(b.t); });
+    big.forEach(function (w, i) { words.splice(Math.floor((i + 0.5) * total / big.length), 0, w); });
+    cloud.textContent = "";
+    // Spread the words evenly over a sphere (Fibonacci lattice)
+    points = words.map(function (w, i) {
+      var y = 1 - 2 * (i + 0.5) / words.length;
+      var r = Math.sqrt(1 - y * y);
+      var a = i * Math.PI * (3 - Math.sqrt(5));
+      var li = document.createElement("li");
+      li.textContent = w.t.length > 20 ? w.t.slice(0, 19) + "\u2026" : w.t;
+      li.title = w.n > 1 ? w.t + ": " + w.n + " connections" : w.t;
+      li.className = "t" + (w.n > 1 ? 2 + (hash(w.t) % 2) : hash(w.t) % 2);
+      if (w.n > 1) li.style.fontSize = (0.95 + 0.75 * Math.sqrt((w.n - 1) / (max - 1))).toFixed(2) + "rem";
+      cloud.appendChild(li);
+      return { el: li, x: Math.cos(a) * r, y: y, z: Math.sin(a) * r };
+    });
+    // Link each name to its three nearest neighbors, which forms a light mesh over the sphere
+    var seen = {};
+    edges = [];
+    links3d.textContent = "";
+    points.forEach(function (p, i) {
+      function gap(q) { return Math.pow(p.x - q.x, 2) + Math.pow(p.y - q.y, 2) + Math.pow(p.z - q.z, 2); }
+      points.slice().sort(function (a, b) { return gap(a) - gap(b); }).slice(1, 4).forEach(function (q) {
+        var j = points.indexOf(q), key = Math.min(i, j) + "-" + Math.max(i, j);
+        if (seen[key]) return;
+        seen[key] = true;
+        var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        links3d.appendChild(line);
+        edges.push({ el: line, a: p, b: q });
+      });
+    });
+    render();
+  }
+
+  function render() {
+    var R = sphere.clientWidth * 0.4, mid = sphere.clientWidth / 2;
+    var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    points.forEach(function (p) {
+      var x = p.x * cy + p.z * sy, z1 = p.z * cy - p.x * sy;
+      var y = p.y * cp - z1 * sp, z = p.y * sp + z1 * cp;
+      var depth = (z + 1) / 2;
+      p.sx = mid + x * R; p.sy = mid + y * R; p.depth = depth;
+      // Fade words that pass in front of the photo so the face stays clear
+      var overFace = z > 0 && Math.sqrt(x * x + y * y) < 0.45;
+      p.el.style.transform = "translate(-50%,-50%) translate(" + (x * R).toFixed(1) + "px," + (y * R).toFixed(1) + "px) scale(" + (0.6 + 0.5 * depth).toFixed(3) + ")";
+      p.el.style.opacity = overFace ? 0.15 : (0.2 + 0.8 * depth).toFixed(2);
+      p.el.style.zIndex = z > 0 ? 101 + Math.round(z * 50) : 1 + Math.round(depth * 98);
+    });
+    edges.forEach(function (e) {
+      e.el.setAttribute("x1", e.a.sx.toFixed(1)); e.el.setAttribute("y1", e.a.sy.toFixed(1));
+      e.el.setAttribute("x2", e.b.sx.toFixed(1)); e.el.setAttribute("y2", e.b.sy.toFixed(1));
+      e.el.style.opacity = (0.04 + 0.26 * (e.a.depth + e.b.depth) / 2).toFixed(2);
+    });
+  }
+
+  sphere.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY }; sphere.setPointerCapture(e.pointerId); });
+  sphere.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    yaw += (e.clientX - drag.x) * 0.008;
+    pitch = Math.max(-1.2, Math.min(1.2, pitch - (e.clientY - drag.y) * 0.008));
+    drag = { x: e.clientX, y: e.clientY };
+    render();
+  });
+  ["pointerup", "pointercancel"].forEach(function (n) { sphere.addEventListener(n, function () { drag = null; }); });
+  // Pause only while the mouse is on a name, so it can be read
+  sphere.addEventListener("pointerover", function (e) { hover = e.pointerType === "mouse" && e.target.tagName === "LI"; });
+  sphere.addEventListener("pointerleave", function () { hover = false; });
+  window.addEventListener("resize", render);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(sphere);
+  }
+  (function spin() {
+    if (visible && !drag && !hover) { yaw += 0.003; render(); }
+    requestAnimationFrame(spin);
+  })();
+
+  draw("c");
 
   // Highlight the nav link for the section in view
   var links = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
