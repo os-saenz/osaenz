@@ -80,6 +80,27 @@ a:hover { text-decoration-thickness: 2px; }
   background: var(--surface); color: var(--ink); cursor: pointer; display: grid; place-items: center;
 }
 .icon-btn:hover { border-color: var(--accent); }
+.links { display: flex; align-items: center; gap: 4px; }
+.nav a { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.brand { white-space: nowrap; }
+#menuBtn { display: none; }
+
+/* Phones and tablets: section links move into a drop-down menu */
+@media (max-width: 1000px) {
+  .nav { gap: 8px; }
+  #menuBtn { display: grid; }
+  .links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; padding: 8px 16px 16px;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+    box-shadow: 0 24px 32px -24px rgba(14,31,51,.45);
+    max-height: calc(100vh - 60px); overflow-y: auto;
+  }
+  .links.open { display: flex; }
+  .links a { min-height: 44px; font-size: 1rem; border-radius: 10px; }
+  .nav a.nav-cta { min-height: 44px; }
+  .icon-btn { width: 44px; height: 44px; }
+}
 
 /* Hero */
 .hero { padding: 72px 0 56px; }
@@ -224,10 +245,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .chain li::after { display: none; }
   .contact { grid-template-columns: 1fr; padding: 28px; }
   .contact-actions { min-width: 0; }
-  .nav a:not(.keep) { display: none; }
   /* Comfortable touch targets (44px) */
-  .nav a.keep { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; }
-  .icon-btn { width: 44px; height: 44px; }
   .alt-dl a { display: inline-block; padding: 10px 0; }
   .photo-btn { padding: 13px 12px; }
   section.block { padding: 52px 0; }
@@ -251,8 +269,21 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 }
 @media (max-width: 360px) {
   .brand { font-size: .98rem; }
-  .nav a.keep { padding: 0 12px; }
   h1 { font-size: 2.25rem; }
+}
+/* Small screens: quiet, borderless header icons and a compact menu card */
+@media (max-width: 1000px) {
+  .nav { gap: 0; }
+  .nav .icon-btn, .nav a.nav-cta { border-color: transparent; background: none; color: var(--muted); }
+  .nav a.nav-cta { font-size: 0; gap: 0; width: 44px; margin: 0; padding: 0; justify-content: center; }
+  .nav a.nav-cta svg { width: 20px; height: 20px; }
+  .nav .icon-btn:last-child { margin-right: -12px; }
+  .links {
+    left: auto; right: max(12px, env(safe-area-inset-right)); top: calc(100% + 6px); width: 190px; padding: 6px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 16px 32px -16px rgba(14,31,51,.4);
+  }
+  .links a { font-size: .95rem; }
 }
 /* Touch devices: skip hover-only affordances */
 @media (hover: none) {
@@ -267,19 +298,24 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   <div class="wrap">
     <a class="brand" href="#top">Oscar Saenz</a>
     <nav class="nav" aria-label="Primary">
-      <a href="#expertise">Expertise</a>
-      <a href="#platform">Platform</a>
-      <a href="#experience">Experience</a>
-      <a href="#credentials">Credentials</a>
-      <a href="#interests">Interests</a>
-      <a href="#network">Network</a>
-      <a href="#contact" class="keep">Contact</a>
-      <a href="https://linkedin.com/in/oscarfsaenz" target="_blank" rel="noopener" class="keep nav-cta">
+      <div class="links" id="menu">
+        <a href="#expertise">Expertise</a>
+        <a href="#platform">Platform</a>
+        <a href="#experience">Experience</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#interests">Interests</a>
+        <a href="#network">Network</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="https://linkedin.com/in/oscarfsaenz" target="_blank" rel="noopener" class="nav-cta" aria-label="LinkedIn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2" fill="#0A66C2"/><text x="12" y="15" font-size="8" font-weight="bold" fill="white" text-anchor="middle" font-family="Arial">in</text></svg>
         LinkedIn
       </a>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Switch theme">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </nav>
   </div>
@@ -699,6 +735,18 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   })();
 
   draw("c");
+
+  // Mobile menu
+  var menuBtn = document.getElementById("menuBtn");
+  var menu = document.getElementById("menu");
+  function setMenu(open) {
+    menu.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+  }
+  menuBtn.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".bar")) setMenu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
 
   // Highlight the nav link for the section in view
   var links = Array.prototype.slice.call(document.querySelectorAll(".nav a"));
